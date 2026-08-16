@@ -18,6 +18,19 @@ app.get('/', (req, res) => {
   res.send('Server is working!');
 });
 
+
+// auth routes
+
+const authRoutes = require ('./routes/auth');
+app.use ('/api/auth', authRoutes);
+
+//event routes
+
+const eventRoutes = require ('./routes/events');
+app.use ('/api/events', eventRoutes);
+
+//attendance routes
+
 //start server
 
 const PORT = process.env.PORT || 3000;
