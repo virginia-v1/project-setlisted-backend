@@ -204,6 +204,56 @@ const handTypedEvents = [
     date: new Date('2026-01-16'),
     genre: 'K-Pop',
   },
+  {
+    artistName: 'Khalid',
+    venueName: 'Salle Pleyel',
+    venueCity: 'Paris',
+    venueCountry: 'France',
+    date: new Date('2026-10-18'),
+    genre: 'R&B',
+  },
+
+  {
+    artistName: 'GIVEON',
+    venueName: 'OVO Wembley',
+    venueCity: 'London',
+    venueCountry: 'UK',
+    date: new Date('2026-10-29'),
+    genre: 'R&B',
+  },
+  {
+   artistName: 'A$AP Rocky',
+    venueName: 'Avicii Arena',
+    venueCity: 'Stockholm',
+    venueCountry: 'Sweden',
+    date: new Date('2026-09-21'),
+    genre: 'Hip-Hop',
+  },
+  {
+   artistName: 'J Cole',
+    venueName: 'Avicii Arena',
+    venueCity: 'Stockholm',
+    venueCountry: 'Sweden',
+    date: new Date('2026-11-11'),
+    genre: 'Hip-Hop',
+  },
+  {
+   artistName: 'Karol G',
+    venueName: 'Stadio San Siro',
+    venueCity: 'Milan',
+    venueCountry: 'Italy',
+    date: new Date('2026-09-21'),
+    genre: 'Pop',
+  },
+
+  {
+   artistName: 'A$AP Rocky',
+    venueName: 'Avicii Arena',
+    venueCity: 'Stockholm',
+    venueCountry: 'Sweden',
+    date: new Date('2026-09-21'),
+    genre: 'Hip-Hop',
+  },
 
 ]
 
