@@ -1,6 +1,6 @@
-const express = require ('express');
+import express from 'express';
 const router = express.Router();
-const Event = require('../models/Event');
+import Event from '../models/events.js';
 
 
 //GET all events
@@ -34,4 +34,4 @@ router.get('/:id', async (req, res, next) => {
     }
 });
 
-module.exports = router;
+export default router;

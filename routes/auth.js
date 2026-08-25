@@ -1,15 +1,15 @@
-const express = require ('express');
+import express from 'express';
 const router = express.Router();
-const User = require('../models/user');
-const jwt = require ('jsonwebtoken');
-const bcrypt = require ('bcrypt.js');
-const verifyToken = require ('../middleware/auth');
+import User from '../models/user.js';
+import jwt from 'jsonwebtoken';
+import bcrypt from 'bcryptjs';
+import verifyToken from '../middleware/auth.js';
 
 //Sign up route - POST
 
 router.post('/signup', async (req, res, next) => {
     try {
-        const {email, password} = req.body;
+        const {username, email, password} = req.body;
         const existingUser = await User.findOne({ email});
         if (existingUser) {
             const error = new Error ('Email already exists');
@@ -17,7 +17,7 @@ router.post('/signup', async (req, res, next) => {
             throw error;
         }
         const hashedPassword = await bcrypt.hash(password, 10);
-        const newUser = new User ({email, password: hashedPassword});
+        const newUser = new User ({username,email, password: hashedPassword});
         await newUser.save();
         res.status(201).json({message : 'User created'});
     } catch (error) {
@@ -69,5 +69,5 @@ router.get('/verify', verifyToken, async (req, res, next) => {
     }
 });
 
-module.exports = router;
+export default router;
 

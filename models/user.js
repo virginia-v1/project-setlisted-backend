@@ -1,27 +1,23 @@
 import { Schema, model } from "mongoose";
 
-const userSchema = new Schema( {
+const userSchema = new Schema({
+  username: {
+    type: String,
+    required: [true, 'Username is required'],
+    unique: true,
+    maxLength: 15,
+  },
+  email: {
+    type: String,
+    required: [true, 'Email is required'],
+    unique: true,
+    match: [/^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'Please enter a valid email address'],
+  },
+  password: {
+    type: String,
+    required: [true, 'Password is required'],
+    minLength: 8,
+  },
+});
 
-    username: {
-        type: String,
-        required: [true, 'Username is required'],
-        unique: true,
-        maxLength: '15',
-    },
-    email: {
-        type: String,
-        required: [true, 'Email is required'],
-        unique: true,
-        match : [/[^@/t/r/n]+@[^@/t/r/n]+/, 'Please enter a valid email address'],
-        
-    },
-    password: {
-        type: String,
-        required: [true, 'Password is required'],
-        unique:true,
-        minLength: '8',
-        
-    },
-    });
-
-    export default model('User', userSchema);
+export default model('User', userSchema);

@@ -1,7 +1,7 @@
-require('dotenv').config();
-const express = require('express');
-const cors = require('cors');
-const mongoose = require('mongoose');
+import 'dotenv/config';
+import express from 'express';
+import cors from 'cors';
+import mongoose from 'mongoose';
 
 const app = express();
 
@@ -21,15 +21,23 @@ app.get('/', (req, res) => {
 
 // auth routes
 
-const authRoutes = require ('./routes/auth');
+import authRoutes from './routes/auth.js';
 app.use ('/api/auth', authRoutes);
 
 //event routes
 
-const eventRoutes = require ('./routes/events');
+import eventRoutes from './routes/events.js';
 app.use ('/api/events', eventRoutes);
 
 //attendance routes
+import attendanceRoutes from './routes/attendance.js';
+app.use ('/api/attendances', attendanceRoutes);
+
+//error handling
+
+app.use((err, req, res, next) => {
+  res.status(err.status || 500).json({ message: err.message || 'Server error' });
+});
 
 //start server
 

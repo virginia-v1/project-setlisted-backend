@@ -1,38 +1,32 @@
 import { Schema, model } from "mongoose";
 
 const attendanceSchema = new Schema( {
-    name: {
-        type:String,
+    user: {
+        type: Schema.Types.ObjectId,
+        ref : 'User',
         required: true,
     },
-    venueName: {
-        type: String,
+    event: {
+        type: Schema.Types.ObjectId,
+        ref : 'Event',
         required:true,
 
     },
-    venueCity: {
+    status: {
         type: String,
+        enum: ['attended', 'wishlist'],
         required:true,
 
     },
-    venueCountry: {
-        type: String,
-        required:true,
+    rating: {
+        type: Number,
 
     },
-    date: {
-        type: Date,
-        required:true,
+    notes: {
+        type: String,
 
-    },
-    genre: {
-        type: String,
-        required: true,
-    },
-    link: {
-        type: String,
     },
 });
 
-    export default model ('Event', eventSchema);
+    export default model ('Attendance', attendanceSchema);
 

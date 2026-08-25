@@ -1,13 +1,13 @@
-import jwt from "jsonwebtoken";
+import jwt from 'jsonwebtoken';
 
 function verifyToken (req, res, next) {
  try {
     if (
         req.headers.authorization &&
-        req.headers.authorization.split('') [0] === 'Bearer' &&
-        req.headers.authorization.split ('') [1]
+        req.headers.authorization.split(' ')[0] === 'Bearer' &&
+        req.headers.authorization.split (' ')[1]
     ){
-        const token = req.headers.authorization.split ('') [1];
+        const token = req.headers.authorization.split (' ')[1];
         const payload = jwt.verify (token, process.env.JWT_SECRET);
         req.userId = payload.id;
         next();
@@ -18,7 +18,7 @@ function verifyToken (req, res, next) {
     }
 } catch (error) {
     error.status = error.status || 401;
-    error.message = error.message === 401 && !error.message.includes ('token provided')
+    error.message = error.status === 401 && !error.message.includes ('token provided')
         ? 'Invalid token'
         : error.message;
     next(error);
@@ -26,4 +26,4 @@ function verifyToken (req, res, next) {
     
 }
 
-module.exports = verifyToken;
+export default verifyToken;
