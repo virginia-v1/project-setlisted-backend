@@ -1,3 +1,6 @@
+//Middleware that protects routes requiring a logged-in user.
+
+
 import jwt from 'jsonwebtoken';
 
 function verifyToken (req, res, next) {

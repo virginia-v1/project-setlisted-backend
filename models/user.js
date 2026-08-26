@@ -1,3 +1,6 @@
+// User Model that handles authentification
+//Paswwords are hashed in the signin so it can't be visible
+
 import { Schema, model } from "mongoose";
 
 const userSchema = new Schema({

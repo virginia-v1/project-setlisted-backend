@@ -1,3 +1,8 @@
+// Event Model - Shows the catalog of concerts/festivals.
+// Read only for users
+// Populated via seed.js instead of creating new events (possibly a feature to add in the future)
+
+
 import { Schema, model } from "mongoose";
 
 const eventSchema = new Schema( {
@@ -30,7 +35,7 @@ const eventSchema = new Schema( {
         required: true,
     },
     link: {
-        type: String,
+        type: String, //optional link to official event page (likley to be added later)
     },
 });
 

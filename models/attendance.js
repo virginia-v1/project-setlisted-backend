@@ -1,3 +1,6 @@
+// Attendance Model - the link between the user and events
+// stores Object ID + ref to avoid duplicating  the event/user data
+
 import { Schema, model } from "mongoose";
 
 const attendanceSchema = new Schema( {
@@ -14,12 +17,12 @@ const attendanceSchema = new Schema( {
     },
     status: {
         type: String,
-        enum: ['attended', 'wishlist'],
+        enum: ['attended', 'wishlist'], //status is restricted to these two options
         required:true,
 
     },
     rating: {
-        type: Number,
+        type: Number, //should only be for the events 'attended'
 
     },
     notes: {
