@@ -1,3 +1,5 @@
+// Auth routes : signup, login and token verification
+
 import express from 'express';
 const router = express.Router();
 import User from '../models/user.js';
@@ -5,20 +7,25 @@ import jwt from 'jsonwebtoken';
 import bcrypt from 'bcryptjs';
 import verifyToken from '../middleware/auth.js';
 
-//Sign up route - POST
+//Sign up route - POST /api/auth/signup - creates a new user account with the hidden password
 
 router.post('/signup', async (req, res, next) => {
     try {
         const {username, email, password} = req.body;
+
+        //this stops the same email to create multiple accounts
         const existingUser = await User.findOne({ email});
         if (existingUser) {
             const error = new Error ('Email already exists');
             error.status = 400; //bad reaquest 
             throw error;
         }
+
+        //makes the passwords hidden not allowing plain-text ones
         const hashedPassword = await bcrypt.hash(password, 10);
         const newUser = new User ({username,email, password: hashedPassword});
         await newUser.save();
+
         res.status(201).json({message : 'User created'});
     } catch (error) {
         error.status = error.status || 500;
@@ -26,7 +33,7 @@ router.post('/signup', async (req, res, next) => {
       }
 });
 
-//Login route - POST
+//Login route - POST /api/auth/login - checks credentials and once verified, issues a JWT 
 
 router.post('/login', async (req, res, next) => {
     try {
