@@ -93,6 +93,7 @@ router.put('/:id', verifyToken, async (req, res, next) => {
 });
 
 //DELETE - Deleting an attendance record for user /api/attendances/:id
+// Same ownership as the update function making sure that only user's can delete their own list 
 
 router.delete ('/:id', verifyToken, async (req, res, next) => {
     try {
