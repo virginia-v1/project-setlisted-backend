@@ -44,12 +44,16 @@ router.post('/login', async (req, res, next) => {
             error.status = 401; //Bad credentials
             throw error;
         }  
+
+        //compares the password submitted with the stored hash 
         const isMatch = await bcrypt.compare (password, user.password);
         if (!isMatch) {
             const error = new Error ('Invalid email or password');
             error.status = 401;
             throw error;
         }
+
+        //token only contains user's ID 
         const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, {expiresIn: '1h' });
         res.status(200).json({token});
     } catch (error) {
@@ -59,7 +63,8 @@ router.post('/login', async (req, res, next) => {
 });
 
 
-//verify token route - GET
+//verify token route - GET /api/auth/verify - confrims that token is still valid and returns the user's info/data
+//
 
 router.get('/verify', verifyToken, async (req, res, next) => {
     try {

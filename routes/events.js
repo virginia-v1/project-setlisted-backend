@@ -1,9 +1,12 @@
+// Event routes - Read only since events catalog are based on seed.js data rather than user created ( probably be update later if i have time)
+
+
 import express from 'express';
 const router = express.Router();
 import Event from '../models/events.js';
 
 
-//GET all events
+//GET all events - /api/events gives you the full event catalog 
 
 router.get('/', async (req, res, next) => {
     try {
@@ -16,7 +19,7 @@ router.get('/', async (req, res, next) => {
 });
 
 
-//GET specific event by ID
+//GET specific event by ID - /api/events/:id returns a signle event's details
 
 router.get('/:id', async (req, res, next) => {
     try {
