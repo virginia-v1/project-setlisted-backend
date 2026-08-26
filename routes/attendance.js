@@ -32,7 +32,8 @@ router.post ('/', verifyToken, async (req, res, next) => {
 });
 
 
-// GET - all the user's attendances 
+// GET - all the user's attendances /api/attendances 
+// .populate('event') swaps the stored event ID for the full event document
 
 router.get ('/', verifyToken, async (req, res, next) => {
     try {
@@ -45,7 +46,7 @@ router.get ('/', verifyToken, async (req, res, next) => {
 });
 
 
-//GET - getting one attendance by ID 
+//GET - getting one attendance by ID /api/attendance/:id - specific to one attendance with event details populated
 
 router.get('/:id', verifyToken, async (req, res, next) => {
     try {
@@ -63,7 +64,8 @@ router.get('/:id', verifyToken, async (req, res, next) => {
     }
 });
 
-//PUT - updating an attendance recird for user
+//PUT - /api/attendances/:id - updating status 'attended' or 'want to go', status, rating or notes (to look into comments option later for social effect)
+// Ownership check ensure that users can only edit their own attendances.
 
 router.put('/:id', verifyToken, async (req, res, next) => {
     try {
@@ -79,7 +81,7 @@ router.put('/:id', verifyToken, async (req, res, next) => {
             throw error;
         }
 
-        Object.assign(attendance, req.body);
+        Object.assign(attendance, req.body);// works in the fields being changed only
         await attendance.save();
 
         res.status(200).json(attendance);
@@ -90,7 +92,7 @@ router.put('/:id', verifyToken, async (req, res, next) => {
     
 });
 
-//DELETE - Deleting an attendance record for user
+//DELETE - Deleting an attendance record for user /api/attendances/:id
 
 router.delete ('/:id', verifyToken, async (req, res, next) => {
     try {
