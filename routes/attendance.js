@@ -1,16 +1,19 @@
-//full CRUD here 
+//full CRUD here for logged in user's event catalog
+// Every route is protected by verifyTOken as attendance is private to each logged in user
 
 import express from 'express';
 const router = express.Router();
 import verifyToken from '../middleware/auth.js';
 import Attendance from '../models/attendance.js';
 
-//GET all attendance records
+//POST all attendance records /api/attendance - add an event to the logged-in user's list
 
 router.post ('/', verifyToken, async (req, res, next) => {
     try {
         const {event, status, rating, notes} = req.body;
 
+
+        //prevents the user from adding the same event twice 
         const existingAttendance = await Attendance.findOne({event, user: req.userId});
         if (existingAttendance) {
             const error = new Error ('Already added to your list');
